@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML预览工具</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='6' fill='%23007acc'/><text x='18' y='25' text-anchor='middle' font-family='sans-serif' font-size='18' font-weight='bold' fill='white'>&lt;/&gt;</text></svg>" />
+  <style>
+    .beian-bar{width:100%;background:transparent;padding:8px 0;text-align:center;font-size:11px;line-height:1.4;border-top:1px solid transparent}
+    .beian-pc{display:flex;justify-content:center;align-items:center;gap:12px}
+    .beian-disclaimer{color:#e74c3c;white-space:nowrap}
+    .beian-icp{color:#fff;text-decoration:none;white-space:nowrap}
+    .beian-gongan{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;white-space:nowrap}
+    .beian-gongan img{width:12px;height:12px}
+    @media(max-width:768px){.beian-pc{display:none}.beian-mobile{display:flex;flex-direction:column;align-items:center;gap:6px}.beian-mobile a,.beian-mobile span{display:block;line-height:1.8}}
+    @media(min-width:769px){.beian-mobile{display:none}}
+  </style>
+  <script type="module" crossorigin src="/assets/index-DHWYu6Il.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-ebWbXlS7.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部工具栏 -->
+    <header id="toolbar">
+      <div class="toolbar-left">
+        <span class="logo">HTML预览工具</span>
+      </div>
+      <div class="toolbar-center">
+        <input type="text" id="project-name" value="未命名项目" title="项目名称" />
+      </div>
+      <div class="toolbar-right">
+        <button id="btn-import" class="toolbar-btn" title="导入项目 (.zip)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          导入
+        </button>
+        <button id="btn-export" class="toolbar-btn" title="导出项目 (.zip)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          导出
+        </button>
+        <button id="btn-build" class="toolbar-btn primary" title="编译构建并下载 (.zip)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          构建
+        </button>
+        <button id="btn-run" class="toolbar-btn" title="在新窗口运行 (Live Server)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          运行
+        </button>
+        <button id="btn-refresh" class="toolbar-btn" title="手动刷新预览">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          刷新
+        </button>
+        <input type="file" id="import-file-input" accept=".zip" style="display:none" />
+      </div>
+    </header>
+
+    <!-- 主工作区 -->
+    <div id="main-area">
+      <!-- 左侧文件树 -->
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <span>文件</span>
+          <button id="btn-new-file" class="icon-btn" title="新建文件">+</button>
+        </div>
+        <div id="file-tree"></div>
+      </aside>
+
+      <!-- 中间分隔条 -->
+      <div id="resizer-sidebar" class="resizer"></div>
+
+      <!-- 编辑器区域 -->
+      <main id="editor-panel">
+        <div id="editor-tabs">
+          <div id="tabs-bar"></div>
+        </div>
+        <div id="editor-container"></div>
+        <div id="binary-preview" class="binary-preview hidden">
+          <div class="binary-info"></div>
+        </div>
+      </main>
+
+      <!-- 中间分隔条 -->
+      <div id="resizer-preview" class="resizer"></div>
+
+      <!-- 右侧预览区 -->
+      <section id="preview-panel">
+        <div class="preview-header">
+          <span>预览</span>
+          <span id="preview-status" class="preview-status">就绪</span>
+        </div>
+        <div id="preview-container">
+          <iframe id="preview-frame" sandbox="allow-scripts allow-same-origin" title="预览"></iframe>
+        </div>
+      </section>
+    </div>
+
+    <!-- 底部构建日志 -->
+    <footer id="build-panel" class="collapsed">
+      <div class="build-panel-header" id="build-panel-toggle">
+        <span>构建日志</span>
+        <span id="build-status-icon">&#9654;</span>
+      </div>
+      <div id="build-output"></div>
+    </footer>
+
+    <!-- 备案信息 -->
+    <div class="beian-bar">
+      <div class="beian-pc">
+        <span class="beian-disclaimer">本站内容仅供学习和交流，非商业用途</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="beian-icp">浙ICP备2025187466号</a>
+        <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33030402001483" target="_blank" rel="noopener noreferrer" class="beian-gongan">
+          <img src="https://www.937788.xyz/gonganbeian.png" alt="公安备案" onerror="this.style.display='none'">
+          浙公网安备33030402001483号
+        </a>
+      </div>
+      <div class="beian-mobile">
+        <span class="beian-disclaimer">本站内容仅供学习和交流，非商业用途</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="beian-icp">浙ICP备2025187466号</a>
+        <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33030402001483" target="_blank" rel="noopener noreferrer" class="beian-gongan">
+          <img src="https://www.937788.xyz/gonganbeian.png" alt="公安备案" onerror="this.style.display='none'">
+          浙公网安备33030402001483号
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
